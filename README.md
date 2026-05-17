@@ -38,6 +38,10 @@ python vibe_coding.py --stitch left.jpg center.jpg right.jpg --output output_fol
 streamlit run app.py
 ```
 
+Streamlit 应用现在包含内置示例图像：
+- 边缘检测和特征点检测可直接使用示例图像
+- 图像匹配和全景拼接也支持内置演示图像对和图像组
+
 如果部署到 Streamlit Cloud，请确保 `app.py` 在项目根目录。
 
 ## 输出说明
