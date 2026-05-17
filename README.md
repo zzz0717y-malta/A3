@@ -32,6 +32,14 @@ python vibe_coding.py --match image1.jpg image2.jpg
 python vibe_coding.py --stitch left.jpg center.jpg right.jpg --output output_folder
 ```
 
+## Streamlit Web 应用
+
+```bash
+streamlit run app.py
+```
+
+如果部署到 Streamlit Cloud，请确保 `app.py` 在项目根目录。
+
 ## 输出说明
 
 - `--edge`：展示梯度幅值、非最大值抑制后结果、最终 Canny 边缘。
