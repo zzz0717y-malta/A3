@@ -94,7 +94,7 @@ def detect_harris(image, block_size=2, ksize=3, k=0.04, threshold=0.01):
     threshold_val = threshold * dst.max()
     ys, xs = np.where(dst > threshold_val)
     for x, y in zip(xs, ys):
-        kp = cv2.KeyPoint(float(x), float(y), _size=5)
+        kp = cv2.KeyPoint(float(x), float(y), size=5)
         keypoints.append(kp)
     return keypoints, dst
 
@@ -124,6 +124,8 @@ def compute_ransac(kp1, kp2, matches):
     pts1 = np.float32([kp1[m.queryIdx].pt for m in matches]).reshape(-1, 1, 2)
     pts2 = np.float32([kp2[m.trainIdx].pt for m in matches]).reshape(-1, 1, 2)
     H, mask = cv2.findHomography(pts1, pts2, cv2.RANSAC, 5.0)
+    if H is not None:
+        H = H.astype(np.float64)
     return H, mask
 
 
@@ -150,7 +152,7 @@ def stitch_images(images, blend='linear'):
         [xmin, ymin] = np.int32(all_corners.min(axis=0).ravel() - 0.5)
         [xmax, ymax] = np.int32(all_corners.max(axis=0).ravel() + 0.5)
         translation = [-xmin, -ymin]
-        transform = np.array([[1, 0, translation[0]], [0, 1, translation[1]], [0, 0, 1]])
+        transform = np.array([[1, 0, translation[0]], [0, 1, translation[1]], [0, 0, 1]], dtype=np.float64)
 
         output_size = (xmax - xmin, ymax - ymin)
         warped_base = cv2.warpPerspective(base, transform, output_size)
