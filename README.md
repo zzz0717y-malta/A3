@@ -13,6 +13,16 @@
 pip install -r requirements.txt
 ```
 
+> 如果在 Streamlit 或无显示环境中部署，请使用 `opencv-contrib-python-headless` 以避免 `cv2` 导入失败。
+>
+> 如果系统无法直接访问 PyPI 或遇到 SSL 证书错误，可尝试：
+>
+> ```bash
+> pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org -r requirements.txt
+> ```
+>
+> 或者在离线环境中使用本地 wheel 文件安装。 
+
 ## 使用
 
 ```bash

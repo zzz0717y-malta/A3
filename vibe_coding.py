@@ -193,8 +193,15 @@ def show_image(title, image, cmap=None):
     plt.tight_layout()
 
 
-def compare_edge_detection(image_path, out_path=None):
+def load_image(image_path):
     image = cv2.imread(image_path)
+    if image is None:
+        raise FileNotFoundError(f"无法读取图像：{image_path}。请检查文件路径是否正确。")
+    return image
+
+
+def compare_edge_detection(image_path, out_path=None):
+    image = load_image(image_path)
     magnitude, nms, edges = canny_manual(image)
     show_image('Gradient Magnitude', magnitude, cmap='gray')
     show_image('After Non-Maximum Suppression', nms, cmap='gray')
@@ -205,7 +212,7 @@ def compare_edge_detection(image_path, out_path=None):
 
 
 def compare_feature_detection(image_path, out_path=None):
-    image = cv2.imread(image_path)
+    image = load_image(image_path)
     harris_kp, _ = detect_harris(image)
     sift_kp, _ = detect_sift(image)
     harris_vis = draw_keypoints(image, harris_kp, color=(255, 0, 0), radius_factor=4)
@@ -218,8 +225,8 @@ def compare_feature_detection(image_path, out_path=None):
 
 
 def visualize_matching(image1_path, image2_path, out_path=None):
-    img1 = cv2.imread(image1_path)
-    img2 = cv2.imread(image2_path)
+    img1 = load_image(image1_path)
+    img2 = load_image(image2_path)
     kp1, kp2, matches = match_features(img1, img2)
     initial_match_img = cv2.drawMatches(img1, kp1, img2, kp2, matches, None, flags=cv2.DrawMatchesFlags_NOT_DRAW_SINGLE_POINTS)
     show_image('Initial SIFT Matches', initial_match_img)
