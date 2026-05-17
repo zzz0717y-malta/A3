@@ -1,0 +1,30 @@
+# Vibe Coding 图像特征检测与匹配
+
+本项目提供图像特征检测、匹配和全景拼接的演示代码，包含以下功能：
+
+1. Canny 边缘检测，展示非最大值抑制前后的对比。
+2. Harris 与 SIFT 特征点检测，并在图像上可视化不同方法的关键点。
+3. 两幅图像特征匹配，可视化初始匹配、RANSAC 过滤后的内点匹配、以及变换对齐结果。
+4. 多幅图像全景拼接，比较线性混合（linear）和羽化混合（feather）效果。
+
+## 安装
+
+```bash
+pip install -r requirements.txt
+```
+
+## 使用
+
+```bash
+python vibe_coding.py --edge input.jpg
+python vibe_coding.py --features input.jpg
+python vibe_coding.py --match image1.jpg image2.jpg
+python vibe_coding.py --stitch left.jpg center.jpg right.jpg --output output_folder
+```
+
+## 输出说明
+
+- `--edge`：展示梯度幅值、非最大值抑制后结果、最终 Canny 边缘。
+- `--features`：在图像上绘制 Harris（红色）和 SIFT（绿色）关键点。
+- `--match`：展示 SIFT 初始匹配、RANSAC 内点匹配、以及图像对齐结果。
+- `--stitch`：生成全景图，并比较不同 blending 方法。
